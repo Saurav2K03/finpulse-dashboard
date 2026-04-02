@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPulse</title>
+  <meta name="description" content="FinPulse is a high-performance financial dashboard built with architectural precision. Track balances, manage transactions, and gain insights with role-based access control." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell" id="app">
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- SIDEBAR NAVIGATION                                      -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <h1>FinPulse</h1>
+      </div>
+
+      <div class="sidebar-profile">
+        <div class="sidebar-profile-avatar">
+          <span class="material-symbols-outlined" style="font-size: 24px;">architecture</span>
+        </div>
+        <div class="sidebar-profile-info">
+          <div class="name">The Architect</div>
+          <div class="role">Lead Portfolio Manager</div>
+          <span class="badge" id="sidebarRoleBadge">Admin</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </button>
+        <button class="nav-item" data-view="transactions" id="nav-transactions">
+          <span class="material-symbols-outlined">receipt_long</span>
+          Transactions
+        </button>
+        <button class="nav-item" data-view="insights" id="nav-insights">
+          <span class="material-symbols-outlined">insights</span>
+          Insights
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status">
+          <div class="label">System Status</div>
+          <div class="status-row">
+            <div class="dot"></div>
+            <span class="status-text">Real-time Sync Active</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- MAIN CONTENT                                            -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <main class="main-content" id="mainContent">
+
+      <!-- TOP APP BAR -->
+      <header class="top-bar" id="topBar">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <button class="menu-toggle btn-icon" id="menuToggle" aria-label="Toggle menu">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+          <h1 class="top-bar-title" id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-bar-actions">
+          <!-- Role Indicator -->
+          <div class="role-indicator" id="roleIndicator">
+            <span class="material-symbols-outlined">visibility</span>
+            <span id="roleLabel">Admin Mode</span>
+          </div>
+          <!-- Theme Toggle -->
+          <button class="theme-toggle" id="btnThemeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
+          <!-- Role Switch Button -->
+          <button class="btn btn-ghost btn-role" id="btnSwitchRole">
+            Switch Role
+          </button>
+          <!-- New Transaction (shown on relevant screens) -->
+          <button class="btn btn-primary admin-only" id="btnNewTransaction" style="display:none;">
+            <span class="material-symbols-outlined" style="font-size:18px;">add</span>
+            New Transaction
+          </button>
+        </div>
+      </header>
+
+      <!-- ════════════════════════════════════════════════════ -->
+      <!-- VIEW: DASHBOARD                                      -->
+      <!-- ════════════════════════════════════════════════════ -->
+      <section class="page-content" id="view-dashboard">
+
+        <!-- Summary Cards -->
+        <div class="summary-grid">
+          <div class="summary-card animate-in">
+            <div class="summary-card-header">
+              <span class="summary-card-label">Total Balance</span>
+              <span class="material-symbols-outlined summary-card-icon wallet">account_balance_wallet</span>
+            </div>
+            <h2 class="summary-card-value" id="totalBalance">$0.00</h2>
+            <div class="summary-card-trend">
+              <span class="trend-up" id="balanceTrend">+0%</span>
+              <span class="trend-label">vs last month</span>
+            </div>
+          </div>
+          <div class="summary-card animate-in">
+            <div class="summary-card-header">
+              <span class="summary-card-label">Monthly Income</span>
+              <span class="material-symbols-outlined summary-card-icon income">payments</span>
+            </div>
+            <h2 class="summary-card-value" id="totalIncome">$0.00</h2>
+            <div class="summary-card-trend">
+              <span class="trend-up" id="incomeTrend">+0%</span>
+              <span class="trend-label">On schedule</span>
+            </div>
+          </div>
+          <div class="summary-card animate-in">
+            <div class="summary-card-header">
+              <span class="summary-card-label">Total Expenses</span>
+              <span class="material-symbols-outlined summary-card-icon expense">shopping_cart</span>
+            </div>
+            <h2 class="summary-card-value" id="totalExpenses">$0.00</h2>
+            <div class="summary-card-trend">
+              <span class="trend-down" id="expenseTrend">-0%</span>
+              <span class="trend-label">Decreasing trend</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-grid">
+          <!-- Balance Trend (Area Chart) -->
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div class="chart-card-title">Balance Trend</div>
+                <div class="chart-card-subtitle">Performance over the last 6 months</div>
+              </div>
+              <div class="chart-time-pills">
+                <button class="time-pill active" data-range="6m">6M</button>
+                <button class="time-pill" data-range="1y">1Y</button>
+              </div>
+            </div>
+            <div class="chart-container" id="balanceChartContainer">
+              <canvas id="balanceChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Spending Breakdown (Donut) -->
+          <div class="chart-card">
+            <div class="chart-card-title">Spending</div>
+            <div class="chart-card-subtitle">Top categories</div>
+            <div class="chart-container" style="height:200px;margin-top:24px;position:relative;">
+              <canvas id="spendingChart"></canvas>
+              <div class="donut-center">
+                <span class="label">Total</span>
+                <span class="value" id="donutTotal">$0</span>
+              </div>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="table-section">
+          <div class="table-header">
+            <h3>Recent Activity</h3>
+            <button class="view-all" id="btnViewAll">View All Records</button>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="dashboardTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Entity</th>
+                  <th>Category</th>
+                  <th style="text-align:right;">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+          <div class="app-footer-inner">
+            <p class="app-footer-text">Designed with architectural precision for the modern financial institution. FinPulse v4.2.1.</p>
+            <div class="app-footer-links">
+              <a href="#">Privacy Protocol</a>
+              <a href="#">System Status</a>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════ -->
+      <!-- VIEW: TRANSACTIONS                                   -->
+      <!-- ════════════════════════════════════════════════════ -->
+      <section class="page-content hidden" id="view-transactions">
+
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-group">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" id="txSearch" placeholder="Search by description..." />
+          </div>
+          <div class="filter-controls">
+            <div class="select-wrapper">
+              <select class="filter-select" id="txCategoryFilter">
+                <option value="all">All Categories</option>
+              </select>
+              <span class="material-symbols-outlined">expand_more</span>
+            </div>
+            <div class="select-wrapper">
+              <select class="filter-select" id="txSortBy">
+                <option value="date-desc">Newest First</option>
+                <option value="date-asc">Oldest First</option>
+                <option value="amount-desc">Highest Amount</option>
+                <option value="amount-asc">Lowest Amount</option>
+              </select>
+              <span class="material-symbols-outlined">sort</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transaction Table -->
+        <div class="table-section">
+          <table class="data-table" id="txTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th style="text-align:right;">Amount</th>
+                <th style="text-align:center;" class="admin-only">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txTableBody"></tbody>
+          </table>
+          <!-- Empty State -->
+          <div class="empty-state hidden" id="txEmptyState">
+            <div class="empty-state-icon">
+              <span class="material-symbols-outlined">search_off</span>
+            </div>
+            <h3>No transactions found</h3>
+            <p>We couldn't find any results for your current search criteria. Try adjusting your filters.</p>
+            <button class="btn btn-outline" id="btnClearFilters">Clear all filters</button>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination" id="txPagination">
+          <div class="pagination-info">
+            Showing <strong id="txShowingStart">0</strong>–<strong id="txShowingEnd">0</strong> of <strong id="txShowingTotal">0</strong> transactions
+          </div>
+          <div class="pagination-controls" id="txPaginationControls"></div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════════════════════════ -->
+      <!-- VIEW: INSIGHTS                                       -->
+      <!-- ════════════════════════════════════════════════════ -->
+      <section class="page-content hidden" id="view-insights">
+
+        <!-- Hero Stats Row -->
+        <div class="insights-grid">
+          <div class="insight-hero">
+            <div class="insight-hero-blur"></div>
+            <div class="insight-hero-content">
+              <span class="insight-hero-label">Primary Outflow</span>
+              <h3 class="insight-hero-title" id="topCategory">—</h3>
+              <p class="insight-hero-desc" id="topCategoryDesc"></p>
+              <div class="insight-hero-stats">
+                <div class="insight-stat-amount">
+                  <div class="lbl">Amount Spent</div>
+                  <div class="val" id="topCategoryAmount">$0.00</div>
+                </div>
+                <div class="insight-stat-trend" id="topCategoryTrend">
+                  <span class="material-symbols-outlined" style="font-size:16px;">trending_up</span>
+                  <span style="font-size:0.875rem;font-weight:700;" id="topCategoryTrendVal">+0%</span>
+                </div>
+              </div>
+            </div>
+            <div class="insight-hero-watermark">
+              <span class="material-symbols-outlined">restaurant</span>
+            </div>
+          </div>
+
+          <!-- Velocity Card -->
+          <div class="velocity-card">
+            <div>
+              <span class="lbl">Monthly Velocity</span>
+              <h4 id="velocityTitle">Analyzing spending velocity...</h4>
+            </div>
+            <div class="velocity-progress">
+              <div class="velocity-bar">
+                <div class="velocity-bar-fill" id="velocityBarFill" style="width:0%"></div>
+              </div>
+              <div class="velocity-labels">
+                <span>LAST MONTH</span>
+                <span>THIS MONTH</span>
+              </div>
+            </div>
+            <p class="velocity-note" id="velocityNote">"Architect's note: analyzing patterns..."</p>
+          </div>
+        </div>
+
+        <!-- Charts + Tip -->
+        <div class="insights-detail-grid">
+          <!-- Capital Allocation Chart -->
+          <div class="chart-card" style="background:var(--surface-container-low);">
+            <div class="chart-card-header">
+              <div class="chart-card-title" style="color:var(--on-surface);">Capital Allocation</div>
+              <div style="display:flex;gap:16px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="legend-dot" style="background:var(--primary);"></div>
+                  <span class="label-sm" style="text-transform:none;letter-spacing:normal;">Actual</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div class="legend-dot" style="background:var(--outline-variant);"></div>
+                  <span class="label-sm" style="text-transform:none;letter-spacing:normal;">Projected</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="allocationChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Tip Card -->
+          <div class="tip-card">
+            <div>
+              <div class="tip-card-header">
+                <span class="material-symbols-outlined">lightbulb</span>
+                <span class="label">Architectural Insight</span>
+              </div>
+              <h4 id="insightTipTitle">Consolidate High-Interest Recurring Subscriptions</h4>
+              <p id="insightTipDesc">We noticed 14 recurring transactions in the 'Entertainment' sector. By moving these to a quarterly billing cycle, you could reduce fixed overhead by 18%.</p>
+            </div>
+            <button class="tip-card-btn admin-only" id="btnApplyRecommendation">Apply Recommendation</button>
+            <div class="tip-card-watermark">
+              <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Distribution Table -->
+        <div class="category-table-section">
+          <div class="category-table-header">
+            <h3>Category Distribution</h3>
+            <span class="period" id="insightsPeriod">—</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="categoryTable">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Allocation</th>
+                  <th>Spent</th>
+                  <th style="text-align:right;">Trend</th>
+                </tr>
+              </thead>
+              <tbody id="categoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- FAB (Floating Action Button)                           -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <button class="btn btn-fab admin-only" id="btnFab" aria-label="Add new transaction">
+      <span class="material-symbols-outlined">add</span>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- MOBILE BOTTOM NAV                                       -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <nav class="mobile-nav" id="mobileNav">
+      <button class="mobile-nav-item active" data-view="dashboard">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Home</span>
+      </button>
+      <button class="mobile-nav-item" data-view="transactions">
+        <span class="material-symbols-outlined">receipt_long</span>
+        <span>Logs</span>
+      </button>
+      <button class="mobile-nav-item" data-view="insights">
+        <span class="material-symbols-outlined">insights</span>
+        <span>Stats</span>
+      </button>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- TRANSACTION MODAL                                       -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="transactionModal">
+      <div class="modal">
+        <div class="modal-accent">
+          <div>
+            <span class="material-symbols-outlined modal-accent-icon">architecture</span>
+            <h3 id="modalTitle">Create Entry</h3>
+            <p>Ensure every ledger entry matches the architectural budget constraints.</p>
+          </div>
+          <div class="modal-accent-blur"></div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-body-header">
+            <div>
+              <h4 id="modalSubtitle">New Transaction</h4>
+              <div class="subtitle">Manual Input System</div>
+            </div>
+            <button class="btn btn-icon" id="btnCloseModal" aria-label="Close modal">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+          <form id="transactionForm" novalidate>
+            <input type="hidden" id="txEditId" value="" />
+            <div class="form-group">
+              <label for="txDescription">Description</label>
+              <input type="text" class="form-input" id="txDescription" placeholder="e.g. Structural Reinforcement" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="txAmount">Amount</label>
+                <div class="amount-wrapper">
+                  <span class="currency-sign">$</span>
+                  <input type="number" class="form-input" id="txAmount" placeholder="0.00" step="0.01" min="0" required />
+                </div>
+                <div class="form-error hidden" id="amountError">
+                  <span class="material-symbols-outlined">error</span>
+                  Amount is required for ledger integrity
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="txDate">Date</label>
+                <input type="date" class="form-input" id="txDate" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="txCategory">Category</label>
+                <select class="form-select" id="txCategoryInput">
+                  <option value="Housing & Rent">Housing & Rent</option>
+                  <option value="Food & Dining">Food & Dining</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Entertainment">Entertainment</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Revenue">Revenue</option>
+                  <option value="Consulting">Consulting</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Type</label>
+                <div class="type-toggle" id="typeToggle">
+                  <button type="button" class="type-toggle-btn active" data-type="expense">Expense</button>
+                  <button type="button" class="type-toggle-btn" data-type="income">Income</button>
+                </div>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="btnSubmitTx">Commit Entry</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

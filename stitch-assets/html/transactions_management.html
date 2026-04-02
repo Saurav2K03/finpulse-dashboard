@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FinTrack - Transaction Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f8f9fa",
+                        "tertiary-fixed-dim": "#fcb6a0",
+                        "secondary-fixed": "#cfe6f2",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed-variant": "#354a53",
+                        "secondary-fixed-dim": "#b4cad6",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#83bdb1",
+                        "outline-variant": "#bfc9c5",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#e4a18c",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#115046",
+                        "secondary": "#4c616c",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#404946",
+                        "surface-container-highest": "#e1e3e4",
+                        "primary": "#00352e",
+                        "surface-variant": "#e1e3e4",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-primary": "#98d2c5",
+                        "tertiary-container": "#673727",
+                        "background": "#f8f9fa",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#2f685e",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#98d2c5",
+                        "on-secondary-fixed": "#071e27",
+                        "on-secondary-container": "#526772",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#b3eee1",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-container": "#cfe6f2",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed-variant": "#6a3a29",
+                        "tertiary": "#4c2213",
+                        "on-primary-fixed": "#00201b",
+                        "primary-container": "#0d4d44",
+                        "outline": "#707976",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#351004"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface">
+<!-- Navigation Drawer -->
+<aside class="h-screen w-72 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col py-8 gap-6 z-50">
+<div class="px-8 mb-4">
+<h1 class="text-[#0D4D44] font-black text-2xl tracking-tighter">FinTrack</h1>
+</div>
+<div class="flex items-center gap-4 px-8 mb-8">
+<img alt="User Profile" class="w-12 h-12 rounded-full bg-surface-container-high" data-alt="Close-up portrait of a professional male architect in a studio setting with soft architectural blueprints in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdW9PJMd8BV90ypQJjcK2jBynM2SsPPcNueozaPwmqISuEuwAII0VkDdBo69V0kIYVWk1ql5IX1MhwvmruJBf707QLiYsDo1rVBdqu5onNzg5lWMl0OjIad5BtN9ai__Q0WmnHhzR-6y9urzoT7OKSokMDUCZADyPBN4pDbifBlh87NoXSw3vM6FOTROyWTKjrY3hi33kLoxzyH__N4zuUwUA-JpGpeBNRO6Ym0LU2cXL3Fx0BqU8xrC32zj7onX0r8gza2wJS2A"/>
+<div>
+<p class="font-['Manrope'] font-bold text-sm text-on-surface">The Architect</p>
+<p class="text-xs text-slate-400">Lead Portfolio Manager</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 py-3 px-8 text-slate-400 hover:text-[#0D4D44] transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Manrope'] font-medium text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-8 text-[#0D4D44] font-bold border-l-4 border-[#0D4D44] pl-4 transition-transform duration-200 translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-['Manrope'] font-medium text-sm tracking-wide">Transactions</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-8 text-slate-400 hover:text-[#0D4D44] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Manrope'] font-medium text-sm tracking-wide">Insights</span>
+</a>
+</nav>
+<div class="mt-auto px-8">
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-[10px] font-bold tracking-widest uppercase text-outline mb-1">SYSTEM STATUS</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-xs font-medium">Real-time Sync Active</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="ml-72 min-h-screen pb-20">
+<!-- TopAppBar -->
+<header class="bg-slate-50/80 backdrop-blur-xl sticky top-0 z-40 flex justify-between items-center w-full px-8 py-4 max-w-full">
+<h2 class="font-['Manrope'] font-bold tracking-tight text-3xl text-[#0D4D44]">Transactions</h2>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 bg-primary text-on-primary rounded-full font-bold text-sm hover:opacity-90 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                    New Transaction
+                </button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<button class="text-slate-500 hover:bg-slate-200/50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<div class="px-8 py-8 max-w-7xl mx-auto">
+<!-- Search and Filter Bar -->
+<div class="bg-surface-container-lowest rounded-xl p-6 mb-8 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex-1 min-w-[300px]">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-outline-variant" placeholder="Search by description..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<select class="appearance-none pl-4 pr-10 py-3 bg-surface-container-low border-none rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>All Categories</option>
+<option>Capital Equipment</option>
+<option>Operating Costs</option>
+<option>Employee Payroll</option>
+<option>Vendor Payments</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="expand_more">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none pl-4 pr-10 py-3 bg-surface-container-low border-none rounded-xl text-sm font-medium focus:ring-2 focus:ring-primary/20 cursor-pointer">
+<option>Newest First</option>
+<option>Oldest First</option>
+<option>Highest Amount</option>
+<option>Lowest Amount</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-outline" data-icon="sort">sort</span>
+</div>
+<button class="p-3 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-xl">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Transaction Table (Editorial List) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-outline">Date</th>
+<th class="px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-outline">Description</th>
+<th class="px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-outline">Category</th>
+<th class="px-6 py-4 text-left text-[10px] font-bold uppercase tracking-widest text-outline">Type</th>
+<th class="px-6 py-4 text-right text-[10px] font-bold uppercase tracking-widest text-outline">Amount</th>
+<th class="px-6 py-4 text-center text-[10px] font-bold uppercase tracking-widest text-outline">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Oct 24, 2023</p>
+<p class="text-[10px] text-outline">09:42 AM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Modernist Studio Lease</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-[11px] font-bold tracking-tight">Fixed Asset</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+<span class="text-xs font-bold uppercase">Expense</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<p class="text-sm font-bold font-headline text-on-surface">$12,450.00</p>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Oct 22, 2023</p>
+<p class="text-[10px] text-outline">02:15 PM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">Retainer Payment - Sky Tower</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-[11px] font-bold tracking-tight">Revenue</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-sm rotate-180" data-icon="arrow_outward">arrow_outward</span>
+<span class="text-xs font-bold uppercase">Income</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<p class="text-sm font-bold font-headline text-primary">+$45,000.00</p>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5">
+<p class="text-sm font-medium text-on-surface">Oct 21, 2023</p>
+<p class="text-[10px] text-outline">11:30 AM</p>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="developer_board">developer_board</span>
+</div>
+<p class="text-sm font-semibold text-on-surface">High-End Render Server</p>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-[11px] font-bold tracking-tight">Technology</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1.5 text-error">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_outward">arrow_outward</span>
+<span class="text-xs font-bold uppercase">Expense</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<p class="text-sm font-bold font-headline text-on-surface">$8,200.00</p>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="p-2 text-outline hover:text-primary transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="mt-6 flex items-center justify-between px-2">
+<p class="text-sm text-outline">Showing <span class="font-bold text-on-surface">3</span> of <span class="font-bold text-on-surface">1,240</span> transactions</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg bg-surface-container-low text-outline cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-bold text-sm">1</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface font-bold text-sm hover:bg-surface-container-high transition-colors">2</button>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low text-on-surface font-bold text-sm hover:bg-surface-container-high transition-colors">3</button>
+<button class="p-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Empty State (Hidden by default, used for search logic) -->
+<div class="hidden flex flex-col items-center justify-center py-20 bg-surface-container-lowest rounded-3xl mt-8">
+<div class="w-64 h-64 mb-8 bg-surface-container rounded-full flex items-center justify-center">
+<img alt="Empty State" class="w-32 h-32 opacity-20" data-alt="Stylized geometric illustration of a magnifying glass over a blank data chart, soft teal and slate colors with minimalist architectural lines." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwjQTIsbLj3IIA8BY-oG9cjLA7bps2viclLvJ2O930HRXlg14B3z-jWvkxwDzo6FeF8lfiljxe0jEY92K6GH3AxO8HKlwoSEcdlwR_KOVLxA6WbmJntPv8-4CWYG88rk3ivb63hGU9lQxVhwMmstWYWf80YKp4xyB46Vmzq2ZPWDcVUplMrXJEBJxlsLK3IpjvsJZb11Wr16kgV4HeohVIyeU1Fx3IFbbWcNktC_k9auTLYP-h99sged21MtZ-JOFFumyYb0e2eA"/>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-2">No transactions found</h3>
+<p class="text-outline max-w-xs text-center mb-8">We couldn't find any results for your current search criteria. Try adjusting your filters.</p>
+<button class="px-8 py-3 bg-surface-container-high text-on-surface font-bold rounded-full hover:bg-surface-variant transition-colors">
+                    Clear all filters
+                </button>
+</div>
+</div>
+</main>
+</body></html>
