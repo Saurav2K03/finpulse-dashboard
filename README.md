@@ -3,7 +3,13 @@
 > A high-performance financial dashboard built with vanilla HTML5, CSS3, and modern JavaScript (ES6+).  
 > Design system powered by **Google Stitch MCP** ("Evergreen Ledger" — The Digital Architect theme).
 
+### 🔗 **[Live Demo →](https://finpulse-dashboard.netlify.app)** &nbsp;&nbsp;|&nbsp;&nbsp; **[GitHub Repo →](https://github.com/Saurav2K03/finpulse-dashboard)**
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/a808185a-0f08-4f5f-8ad1-f19808c8966b/deploy-status)](https://app.netlify.com/sites/finpulse-dashboard/deploys)
+
 ![Dashboard Preview](stitch-assets/screenshots/dashboard_overview.png)
+
+**Key Features:** Dark/Light theme toggle · WCAG AA contrast compliance (≥ 4.5:1) · RBAC (Admin/Viewer) · Chart.js visualizations · localStorage persistence · Responsive design
 
 ---
 
